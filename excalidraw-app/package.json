@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "homepage": ".",
+  "main": "electron/main.js",
   "browserslist": {
     "production": [
       ">0.2%",
@@ -49,9 +50,33 @@
     "start": "yarn && vite",
     "start:production": "yarn build && yarn serve",
     "serve": "npx http-server build -a localhost -p 5001 -o",
-    "build:preview": "yarn build && vite preview --port 5000"
+    "build:preview": "yarn build && vite preview --port 5000",
+    "electron:dev": "NODE_ENV=development electron .",
+    "electron:build": "vite build && electron-builder --mac",
+    "electron:pack": "vite build && electron-builder --mac --dir"
   },
   "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.0.0",
     "vite-plugin-sitemap": "0.7.1"
+  },
+  "build": {
+    "appId": "com.excalidraw.local",
+    "productName": "Excalidraw",
+    "mac": {
+      "target": "dmg",
+      "icon": "electron/icon.icns",
+      "category": "public.app-category.graphics-design"
+    },
+    "files": [
+      "build/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "dist-electron"
+    },
+    "extraMetadata": {
+      "main": "electron/main.js"
+    }
   }
 }
