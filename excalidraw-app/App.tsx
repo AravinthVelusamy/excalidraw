@@ -369,6 +369,7 @@ const initializeScene = async (opts: {
   return { scene: null, isExternalScene: false };
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ExcalidrawWrapper = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const isCollabDisabled = isRunningInIframe();
@@ -1204,20 +1205,10 @@ const ExcalidrawApp = () => {
     return <ExcalidrawPlusIframeExport />;
   }
 
-  if (import.meta.env.VITE_APP_LOCAL_FILES_DIR) {
-    return (
-      <TopErrorBoundary>
-        <Provider store={appJotaiStore}>
-          <LocalFileApp />
-        </Provider>
-      </TopErrorBoundary>
-    );
-  }
-
   return (
     <TopErrorBoundary>
       <Provider store={appJotaiStore}>
-        <ExcalidrawWrapper />
+        <LocalFileApp />
       </Provider>
     </TopErrorBoundary>
   );

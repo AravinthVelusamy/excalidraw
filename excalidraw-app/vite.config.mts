@@ -1,4 +1,6 @@
+import os from "os";
 import path from "path";
+
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import svgrPlugin from "vite-plugin-svgr";
@@ -7,6 +9,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import checker from "vite-plugin-checker";
 import { createHtmlPlugin } from "vite-plugin-html";
 import Sitemap from "vite-plugin-sitemap";
+
 import { woff2BrowserPlugin } from "../scripts/woff2/woff2-vite-plugins";
 import { localFilesPlugin } from "./vite-plugin-local-files";
 export default defineConfig(({ mode }) => {
@@ -115,9 +118,10 @@ export default defineConfig(({ mode }) => {
       assetsInlineLimit: 0,
     },
     plugins: [
-      ...(envVars.VITE_APP_LOCAL_FILES_DIR
-        ? [localFilesPlugin(envVars.VITE_APP_LOCAL_FILES_DIR)]
-        : []),
+      localFilesPlugin(
+        envVars.VITE_APP_LOCAL_FILES_DIR ||
+          path.join(os.homedir(), "Downloads", "ExcalidrawFiles"),
+      ),
       Sitemap({
         hostname: "https://excalidraw.com",
         outDir: "build",
