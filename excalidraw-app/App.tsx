@@ -139,6 +139,7 @@ import DebugCanvas, {
 } from "./components/DebugCanvas";
 import { AIComponents } from "./components/AI";
 import { ExcalidrawPlusIframeExport } from "./ExcalidrawPlusIframeExport";
+import { LocalFileApp } from "./LocalFileApp";
 
 import "./index.scss";
 
@@ -1201,6 +1202,16 @@ const ExcalidrawApp = () => {
     window.location.pathname === "/excalidraw-plus-export";
   if (isCloudExportWindow) {
     return <ExcalidrawPlusIframeExport />;
+  }
+
+  if (import.meta.env.VITE_APP_LOCAL_FILES_DIR) {
+    return (
+      <TopErrorBoundary>
+        <Provider store={appJotaiStore}>
+          <LocalFileApp />
+        </Provider>
+      </TopErrorBoundary>
+    );
   }
 
   return (

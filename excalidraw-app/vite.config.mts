@@ -8,6 +8,7 @@ import checker from "vite-plugin-checker";
 import { createHtmlPlugin } from "vite-plugin-html";
 import Sitemap from "vite-plugin-sitemap";
 import { woff2BrowserPlugin } from "../scripts/woff2/woff2-vite-plugins";
+import { localFilesPlugin } from "./vite-plugin-local-files";
 export default defineConfig(({ mode }) => {
   // To load .env variables
   const envVars = loadEnv(mode, `../`);
@@ -114,6 +115,9 @@ export default defineConfig(({ mode }) => {
       assetsInlineLimit: 0,
     },
     plugins: [
+      ...(envVars.VITE_APP_LOCAL_FILES_DIR
+        ? [localFilesPlugin(envVars.VITE_APP_LOCAL_FILES_DIR)]
+        : []),
       Sitemap({
         hostname: "https://excalidraw.com",
         outDir: "build",
